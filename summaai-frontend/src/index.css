@@ -1,0 +1,706 @@
+/* ==========================================================================
+   RESET & BASE STYLES
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    color: #f5f7ff;
+    background:
+        radial-gradient(900px 500px at 15% 0%, rgba(115, 85, 255, 0.26), transparent 70%),
+        radial-gradient(700px 400px at 85% 100%, rgba(96, 62, 255, 0.18), transparent 65%),
+        #090b13;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   LAYOUT UTAMA & BACKGROUND PARTIKEL
+   ========================================================================== */
+.page-shell {
+    min-height: 100vh;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 22px 22px 36px;
+    position: relative;
+    z-index: 1;
+}
+
+#particle-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ==========================================================================
+   HEADER & NAVIGASI
+   ========================================================================== */
+.top-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 10px 6px 24px;
+}
+
+.brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #d9ceff, #8b73ff 45%, #5a42ea 100%);
+    box-shadow: 0 0 0 1px rgba(198, 186, 255, 0.4), 0 0 24px rgba(123, 97, 255, 0.55);
+    animation: none;
+}
+
+.brand-name {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: linear-gradient(90deg, #b14fcf, #c6b4ff, #c00ec3);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: brand-gradient 3.6s linear infinite, brand-glow 2.8s ease-in-out infinite;
+}
+
+.top-links {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #c4c7dd;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 14px;
+    border-radius: 999px;
+    transition: 0.2s ease;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-new-chat {
+    border: none;
+    color: #fff;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, #8b73ff, #6d52ff);
+    box-shadow: 0 10px 28px rgba(109, 82, 255, 0.35);
+}
+
+/* ==========================================================================
+   TOMBOL TEMA (LIGHT/DARK MODE SVG ICON)
+   ========================================================================== */
+.btn-theme-svg {
+    background: none;
+    border: none;
+    color: #c4c7dd;
+    cursor: pointer;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease, transform 0.2s ease;
+    border-radius: 8px;
+}
+
+.btn-theme-svg:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    transform: scale(1.05);
+}
+
+.btn-theme-svg svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+}
+
+/* ==========================================================================
+   ANIMASI KEYFRAMES
+   ========================================================================== */
+@keyframes logo-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 1px rgba(198, 186, 255, 0.4), 0 0 24px rgba(123, 97, 255, 0.55);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 0 1px rgba(198, 186, 255, 0.7), 0 0 34px rgba(140, 117, 255, 0.8);
+        transform: scale(1.08);
+    }
+}
+
+@keyframes logo-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+}
+
+@keyframes brand-gradient {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+@keyframes brand-glow {
+    0%, 100% { text-shadow: 0 0 10px rgba(139, 115, 255, 0.35); }
+    50% { text-shadow: 0 0 20px rgba(198, 180, 255, 0.6); }
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.hero-section {
+    text-align: center;
+    padding: 32px 24px 14px;
+}
+
+.hero-title {
+    font-size: clamp(32px, 5vw, 62px);
+    line-height: 1.06;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.hero-subtitle {
+    margin: 18px auto 18px;
+    max-width: 700px;
+    font-size: 15px;
+    color: #9ca2c3;
+    line-height: 1.6;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(153, 161, 197, 0.28);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 12px;
+    color: #cfd4f2;
+    background: rgba(11, 14, 26, 0.72);
+}
+
+/* ==========================================================================
+   WORKSPACE & BOKS INPUT
+   ========================================================================== */
+.workspace-content {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.input-box-container,
+.panel-box {
+    background: linear-gradient(180deg, rgba(25, 28, 42, 0.88), rgba(16, 18, 31, 0.95));
+    border: 1px solid rgba(139, 150, 205, 0.2);
+    border-radius: 18px;
+    box-shadow: 0 30px 56px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.input-box-container {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ==========================================================================
+   AREA UPLOAD FILE
+   ========================================================================== */
+.file-upload-zone {
+    border: 1px dashed rgba(162, 175, 237, 0.5);
+    background: rgba(8, 10, 20, 0.82);
+    border-radius: 14px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.file-upload-zone:hover {
+    border-color: rgba(159, 134, 255, 0.85);
+    background: rgba(13, 16, 30, 0.92);
+}
+
+.upload-icon-svg {
+    width: 52px;
+    height: 52px;
+    color: #b9a8ff;
+    margin-bottom: 12px;
+}
+
+.upload-title {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.upload-text {
+    font-size: 14px;
+    color: #bec3dd;
+}
+
+.upload-text strong {
+    color: #d7c6ff;
+}
+
+.upload-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #8f95b8;
+}
+
+/* ==========================================================================
+   FILE QUEUE (DAFTAR FILE)
+   ========================================================================== */
+.file-queue {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+}
+
+.file-chip {
+    background: rgba(10, 12, 22, 0.8);
+    border: 1px solid rgba(127, 140, 194, 0.28);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.file-chip-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.file-type-badge {
+    font-size: 11px;
+    color: #d9deff;
+    border: 1px solid rgba(155, 165, 209, 0.42);
+    border-radius: 6px;
+    padding: 2px 6px;
+    text-transform: uppercase;
+}
+
+.file-name-text {
+    font-size: 13px;
+    color: #d9ddf2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.remove-file-btn {
+    color: #a9b1dc;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-size: 17px;
+    line-height: 1;
+}
+
+.remove-file-btn:hover {
+    color: #ff9797;
+}
+
+/* ==========================================================================
+   KONTROL RASIO & TOMBOL SUBMIT
+   ========================================================================== */
+.ratio-box {
+    border: 1px solid rgba(133, 142, 189, 0.26);
+    background: rgba(12, 15, 27, 0.72);
+    border-radius: 12px;
+    padding: 10px 12px;
+}
+
+.ratio-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+#ratio-value {
+    color: #d7c6ff;
+    font-weight: 700;
+}
+
+#ratio-input {
+    width: 100%;
+    accent-color: #8364ff;
+}
+
+.ratio-hint {
+    margin-top: 6px;
+    color: #8d93b6;
+    font-size: 11px;
+}
+
+.control-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.helper-text-info {
+    font-size: 12px;
+    color: #a8aed0;
+    line-height: 1.55;
+}
+
+.btn-submit-pipeline {
+    border: none;
+    color: #fff;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, #7562ff, #5642ee);
+    box-shadow: 0 10px 22px rgba(86, 66, 238, 0.35);
+}
+
+/* ==========================================================================
+   INDIKATOR LOADING & HASIL OUTPUT
+   ========================================================================== */
+.loading-indicator {
+    text-align: center;
+    color: #ced3ef;
+    font-size: 14px;
+    padding: 6px 0 12px;
+}
+
+.output-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.output-header-tabs {
+    border-bottom: 1px solid rgba(143, 154, 202, 0.24);
+    padding-bottom: 8px;
+}
+
+.tab-item {
+    color: #d8dcf7;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.result-split-view {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 14px;
+}
+
+.panel-box {
+    padding: 18px;
+}
+
+.panel-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #f0f3ff;
+}
+
+.summary-body {
+    font-size: 13.5px;
+    color: #c6cce9;
+    line-height: 1.62;
+}
+
+/* ==========================================================================
+   ACTION ITEMS (CHECKLIST TUGAS)
+   ========================================================================== */
+.action-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.action-node {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: #cbd0eb;
+    line-height: 1.45;
+}
+
+.action-checkbox {
+    margin-top: 2px;
+    accent-color: #7b61ff;
+    width: 14px;
+    height: 14px;
+}
+
+/* ==========================================================================
+   HALAMAN RIWAYAT
+   ========================================================================== */
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.history-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(127, 140, 194, 0.28);
+    background: rgba(10, 12, 22, 0.8);
+}
+
+.history-item-meta {
+    min-width: 0;
+}
+
+.history-item-title {
+    font-size: 13px;
+    color: #d9ddf2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-item-subtitle {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #8f95b8;
+}
+
+.history-item-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.history-btn {
+    border: 1px solid rgba(146, 156, 203, 0.36);
+    background: rgba(18, 22, 40, 0.85);
+    color: #d4daf7;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.history-btn:hover {
+    border-color: rgba(173, 145, 255, 0.85);
+}
+
+/* ==========================================================================
+   HALAMAN STATISTIK & AUDIT
+   ========================================================================== */
+.stats-header h2 {
+    font-size: 28px;
+}
+
+.stats-header p {
+    margin-top: 6px;
+    color: #9ea5c7;
+    font-size: 14px;
+}
+
+.stats-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.empty-state {
+    grid-column: span 2;
+    text-align: center;
+    color: #9ca3c8;
+}
+
+.audit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.audit-stat-card {
+    background: rgba(12, 15, 27, 0.78);
+    border: 1px solid rgba(130, 141, 191, 0.26);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+}
+
+.audit-label {
+    font-size: 11px;
+    color: #9fa7cf;
+    margin-bottom: 6px;
+}
+
+.audit-val {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.text-green {
+    color: #7ee4b7;
+}
+
+.text-orange {
+    color: #f3bc74;
+}
+
+.conclusion-banner {
+    border-radius: 999px;
+    border: 1px solid rgba(126, 228, 183, 0.3);
+    color: #7ee4b7;
+    background: rgba(126, 228, 183, 0.08);
+    padding: 6px 12px;
+    font-size: 11px;
+}
+
+/* ==========================================================================
+   SPINNER LOADING
+   ========================================================================== */
+.spinner {
+    margin: 0 auto 10px;
+    width: 22px;
+    height: 22px;
+    border: 3px solid rgba(120, 131, 182, 0.3);
+    border-top-color: #8f79ff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 900px) {
+    .top-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .result-split-view {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-dashboard-grid,
+    .audit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .empty-state {
+        grid-column: span 1;
+    }
+}
+
+/* ==========================================================================
+   FITUR LIGHT MODE (TEMA TERANG)
+   ========================================================================== */
+
+[data-theme="light"] body {
+    color: #0f172a;
+    background:
+        radial-gradient(900px 500px at 15% 0%, rgba(115, 85, 255, 0.08), transparent 70%),
+        radial-gradient(700px 400px at 85% 100%, rgba(96, 62, 255, 0.05), transparent 65%),
+        #f8fafc;
+}
+
+[data-theme="light"] #particle-bg {
+    filter: invert(1) grayscale(100%) brightness(0);
+    opacity: 0.70;
+}
+
+[data-theme="light"] .nav-item { color: #475569; }
+[data-theme="light"] .nav-item:hover,
+[data-theme="light"] .nav-item.active { color: #0f172a; background: rgba(0, 0, 0, 0.05); }
+[data-theme="light"] .hero-subtitle { color: #475569; }
+[data-theme="light"] .status-badge { background: #f1f5f9; color: #334155; border-color: rgba(0,0,0,0.08); }
+[data-theme="light"] .helper-text-info { color: #64748b; }
+[data-theme="light"] .btn-theme-svg { color: #64748b; }
+[data-theme="light"] .btn-theme-svg:hover { color: #0f172a; background: rgba(0, 0, 0, 0.05); }
+
+[data-theme="light"] .input-box-container,
+[data-theme="light"] .panel-box {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .file-upload-zone { background: #f8fafc; border-color: rgba(139, 115, 255, 0.3); }
+[data-theme="light"] .file-upload-zone:hover { background: #f1f5f9; border-color: rgba(139, 115, 255, 0.8); }
+[data-theme="light"] .upload-title { color: #0f172a; }
+[data-theme="light"] .upload-text { color: #475569; }
+[data-theme="light"] .upload-hint { color: #64748b; }
+[data-theme="light"] .file-chip { background: #ffffff; border-color: rgba(0,0,0,0.08); }
+[data-theme="light"] .file-name-text { color: #0f172a; }
+[data-theme="light"] .remove-file-btn { color: #64748b; }
+
+[data-theme="light"] .ratio-box { background: #ffffff; border-color: rgba(0,0,0,0.08); }
+[data-theme="light"] .ratio-header { color: #0f172a; }
+[data-theme="light"] .ratio-hint { color: #64748b; }
+
+[data-theme="light"] .loading-indicator { color: #334155; }
+[data-theme="light"] .spinner { border-color: rgba(0,0,0,0.08); border-top-color: #8f79ff; }
+[data-theme="light"] .output-header-tabs { border-color: rgba(0,0,0,0.08); }
+[data-theme="light"] .tab-item { color: #0f172a; }
+[data-theme="light"] .panel-title { color: #0f172a; }
+[data-theme="light"] .summary-body { color: #334155; }
+[data-theme="light"] .action-node { color: #334155; }
+
+[data-theme="light"] .history-item-row { background: #ffffff; border-color: rgba(0,0,0,0.08); }
+[data-theme="light"] .history-item-title { color: #0f172a; }
+[data-theme="light"] .history-item-subtitle { color: #64748b; }
+[data-theme="light"] .history-btn { background: #ffffff; border-color: rgba(0,0,0,0.15); color: #0f172a; }
+[data-theme="light"] .history-btn:hover { border-color: rgba(139, 115, 255, 0.6); }
+[data-theme="light"] .stats-header p { color: #475569; }
+[data-theme="light"] .empty-state { color: #64748b; }
+[data-theme="light"] .audit-stat-card { background: #ffffff; border-color: rgba(0,0,0,0.08); }
+[data-theme="light"] .audit-label { color: #64748b; }
